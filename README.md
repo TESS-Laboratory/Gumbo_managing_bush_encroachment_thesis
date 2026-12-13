@@ -27,10 +27,10 @@ Use of this code is licensed under Licence: GNU GPL v3
 
 |Script |   Description |
 |---|---|
-| `1.QAQC GRasses 2026.R` | Quality assurance and quality control for 2026 grass survey data. |
-| `2.QAQC-Woody.R` | Quality assurance and quality control for woody plant survey data. |
-| `3.Taxonomic Harmonisation.R` | Taxonomic harmonisation for grasses and woody plants using the World Flora Online backbone. |
-| `4.Woody & Grasses Analysis.R` | Statistical analysis and figure generation for woody plants and grasses. |
+| `scripts/01_taxonomic_harmonisation.R` | Taxonomic harmonisation for grasses and woody plants using the World Flora Online backbone. |
+| `scripts/02_qaqc_grasses.R` | Quality assurance and quality control for 2026 grass survey data. |
+| `scripts/03_qaqc_woody.R` | Quality assurance and quality control for woody plant survey data. |
+| `scripts/04_analysis.R` | Statistical analysis and figure generation for woody plants and grasses.|
 
 ## Data
 
@@ -45,7 +45,7 @@ Use of this code is licensed under Licence: GNU GPL v3
 | `March2026/WOODYP2426.csv` | 2024 and 2026 woody plant survey data. |
 | `Harmonised Taxonomisation/Harmonised_WPspp26.csv` | Taxonomic harmonisation output for woody plants. |
 | `Harmonised Taxonomisation/Harmonised2026b_GRspp.csv` | Taxonomic harmonisation output for grasses. |
-| `WFO_Backbone/` | World Flora Online backbone data used for taxonomic harmonisation. |
+| `WFO_Backbone/` | World Flora Online backbone data used for taxonomic harmonisation.The WFO backbone was downloaded from www.worldfloraonline.org/downloadData on 12/01/2026. |
 
 ## Plots
 |File |    Description |
@@ -61,12 +61,12 @@ Use of this code is licensed under Licence: GNU GPL v3
 ## 1. Cloning the repository:
 a.From terminal
 
-  git clone https://github.com/TESS-Laboratory/Gumbo_et_al_managing_bush_encroachment.git
+  git clone https://github.com/TESS-Laboratory/Gumbo_et_al_managing_bush_encroachment_thesis.git
 
 b.From RStudio
 
    File → New Project → Version Control → Git
-   Paste the repository URL: https://github.com/TESS-Laboratory/Gumbo_et_al_managing_bush_encroachment
+   Paste the repository URL: https://github.com/TESS-Laboratory/Gumbo_et_al_managing_bush_encroachment_thesis
    Choose a local directory → Create Project
 
 ## 2. Setting up the R environment
@@ -87,13 +87,13 @@ This project uses *renv* to ensure reproducibility.
 
   Unless otherwise stated, scripts should be run in numerical order:
 
-   1.`1.QAQC GRasses 2026.R`  
+   1.`scripts/01_taxonomic_harmonisation.R`  
   
-   2.`2.QAQC-Woody.R` 
+   2.`scripts/02_qaqc_grasses.R` 
   
-   3.`3.Taxonomic Harmonisation.R`  
+   3.`scripts/03_qaqc_woody.R`  
   
-   4.`4.Woody & Grasses Analysis.R` 
+   4.`scripts/04_analysis.R` 
 
    
 ---  
