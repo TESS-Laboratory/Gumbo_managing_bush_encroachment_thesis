@@ -6,14 +6,14 @@ library(tidyr)
 
 
 #load and clean data
-Woody <- read_csv("DATA/March2026/WOODYP2426OG.csv")
+Woody <- read_csv("DATA/Raw/March2026/WOODYP2426OG.csv")
 
 # unique species
 unique_species <- unique(Woody$Species_name)
 unique_species
 
 # saving unique woody species
- write.csv(unique_species, "DATA/Harmonised Taxonomisation/Woody_UNIQUEspecies26.csv", row.names = FALSE)
+ write.csv(unique_species, "DATA/Processed/Harmonised Taxonomisation/Woody_UNIQUEspecies26.csv", row.names = FALSE)
 
 
  #loading data of unique species
@@ -33,7 +33,9 @@ unique_species
  # Extracting species names from the dataframe
  species_list <- africa_species
 
-
+# Download WFO backbone (run this only once)
+   # WFO.download()
+ 
 # Loading WFO backbone into memory
 WFO.remember()  # assumes 'classification.csv' is in working directory
 
@@ -69,7 +71,8 @@ harmonised_info <- best_matches[, selected_columns]
 
 
 
-species_Harmonised <- cbind(africa_species, harmonised_info)
+species_Harmonised <- tibble(Species_name = africa_species) %>%
+  bind_cols(as_tibble(harmonised_info))
 
 
 species_Harmonised <- species_Harmonised %>%
@@ -77,10 +80,10 @@ species_Harmonised <- species_Harmonised %>%
 
 
 # Save to file
-#write.csv(species_Harmonised, "DATA/Harmonised_WPspp26.csv", row.names = FALSE)
+#write.csv(species_Harmonised, "DATA/Processed/Harmonised Taxonomisation/Harmonised_WPspp26.csv", row.names = FALSE)
 
 
-#write.csv(best_matches, "DATA/best_matches_WPspp.csv", row.names = FALSE)
+#write.csv(best_matches, "DATA/Processed/Harmonised Taxonomisation/best_matches_WPspp.csv", row.names = FALSE)
 
 
 # Result summary
@@ -115,14 +118,14 @@ print(summary_table)
 
 # loading data and clean to remain with unique species
 
-Grass_species <-read_csv("DATA/March2026/Grasses2426OG.csv")
+Grass_species <-read_csv("DATA/Raw/March2026/Grasses2426OG.csv")
 
 
 # extracting unique species
 unique_species <- unique(Grass_species$Species_name)
 unique_species
 
-#write.csv(unique_species, "DATA/Harmonised Taxonomisation/Grasses_UNIQUEspecies26.csv", row.names = FALSE)
+#write.csv(unique_species, "DATA/Processed/Harmonised Taxonomisation/Grasses_UNIQUEspecies26.csv", row.names = FALSE)
 
 
 #loading data
@@ -185,6 +188,6 @@ Gspecies_Harmonised <- Gspecies_Harmonised %>%
 
 
 # Save to file
-write.csv(Gspecies_Harmonised, "DATA/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv", row.names = FALSE)
+write.csv(Gspecies_Harmonised, "DATA/Processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv", row.names = FALSE)
 
 
