@@ -54,8 +54,8 @@ rsconnect/
 *.html
 
 # exclude WFO
-DATA/WFO_Backbone/
-DATA/WFO_Backbone.zip
+DATA/Raw/WFO_Backbone/
+DATA/Raw/WFO_Backbone.zip
 
 
 # exclude CHIRPS

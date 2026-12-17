@@ -27,30 +27,32 @@ Use of this code is licensed under Licence: GNU GPL v3
 
 |Script |   Description |
 |---|---|
-| `scripts/01_taxonomic_harmonisation.R` | Taxonomic harmonisation for grasses and woody plants using the World Flora Online backbone. |
-| `scripts/02_qaqc_grasses.R` | Quality assurance and quality control for 2026 grass survey data. |
-| `scripts/03_qaqc_woody.R` | Quality assurance and quality control for woody plant survey data. |
-| `scripts/04_analysis.R` | Statistical analysis and figure generation for woody plants and grasses.|
+| `Scripts/scripts01_taxonomic_harmonisation.R` | Taxonomic harmonisation for grasses and woody plants using the World Flora Online backbone. |
+| `Scripts/scripts02_qaqc_grasses.R` | Quality assurance and quality control for grass survey data. |
+| `Scripts/scripts03_qaqc_woody.R` | Quality assurance and quality control for woody plant survey data. |
+| `Scripts/scripts04_analysis.R` | Statistical analysis and figure generation for woody plants and grasses.|
 
-## Data
+### Data
 
-|File |    Description |
-|---|---|
-| `Coordinates\Coordinates GEODE+garmin\Coordinates SHR.xlsx` | Geode coordinates for study subplots used in analysis. |
-| `GEODE_Subplot_area.csv` | Subplot areas calculated from precise Geode coordinates. |
-| `SHR_DPM_height_biomass_calibration_2025.csv` | Aboveground grass biomass calibration data. |
-| `March2026/WOODYP2426OG.csv`| 2024 and 2026 data before taxonomic harmonisation.|
-| `March2026/Grasses2426OG.csv`| 2024 and 2026 data before taxonomic harmonisation. |
-| `March2026/Grasses2426Updated1.csv` | 2024 and 2026 grass survey data. |
-| `March2026/WOODYP2426.csv` | 2024 and 2026 woody plant survey data. |
-| `Harmonised Taxonomisation/Harmonised_WPspp26.csv` | Taxonomic harmonisation output for woody plants. |
-| `Harmonised Taxonomisation/Harmonised2026b_GRspp.csv` | Taxonomic harmonisation output for grasses. |
-| `WFO_Backbone/` | World Flora Online backbone data used for taxonomic harmonisation.The WFO backbone was downloaded from www.worldfloraonline.org/downloadData on 12/01/2026. |
+Input data are split into *DATA/Raw/* (original field data, never edited) and *DATA/Processed/* (files created by the scripts or by data cleaning).
 
-## Plots
+| File | Description |
+|------|-------------|
+| *DATA/Raw/March2026/Grasses2426OG.csv* | Grass survey data (2024 and 2026), as entered, before cleaning and taxonomic harmonisation. |
+| *DATA/Raw/March2026/WOODYP2426OG.csv* | Woody plant survey data (2024 and 2026), as entered, before cleaning and taxonomic harmonisation. |
+| *DATA/Raw/SHR_DPM_height_biomass_calibration_2025.csv* | Disc pasture meter settling heights and harvested dry grass biomass (April 2025), used to calibrate grass biomass estimates. |
+| *DATA/Raw/Coordinates/Coordinates GEODE+garmin/Coordinates SHR.xlsx* | Approximate plot locations recorded with a handheld Garmin GPS (see the *Readme.txt* in the same folder). |
+| *DATA/Raw/WFO_Backbone/classification.csv*  | World Flora Online taxonomic backbone needed by *01_taxonomic_harmonisation.R*. The WFO backbone Version 2025-12 was downloaded from www.worldfloraonline.org/downloadData on 13/01/2026. Due to its size, the file is excluded from GitHub and must be downloaded separately and placed in WFO_Backbone/ within the project directory.  |
+| *DATA/Processed/March2026/Grasses2426Updated1.csv* | Cleaned grass survey data (2024 and 2026), output of *02_qaqc_grasses.R*. |
+| *DATA/Processed/March2026/WOODYP2426.csv* | Cleaned woody plant survey data (2024 and 2026), output of *03_qaqc_woody.R*. |
+| *DATA/Processed/GEODE_Subplot_area.csv* | Subplot areas calculated from high-precision Geode GNSS coordinates of the subplot corners. |
+| *DATA/Processed/Harmonised Taxonomisation/Harmonised_WPspp26.csv* | Woody plant species names harmonised against the World Flora Online backbone, output of *01_taxonomic_harmonisation.R*. |
+| *DATA/Processed/Harmonised Taxonomisation/Harmonised2026b_GRspp.csv* | Grass species names harmonised against the World Flora Online backbone, output of *01_taxonomic_harmonisation.R*. |
+
+## Outputs
 |File |    Description |
 |:---|:---|
-| `Plots/` |    Figures generated from analysis scripts. | 
+| `Outputs/` |    Figures generated from analysis script. | 
 
 ---
 
@@ -87,13 +89,13 @@ This project uses *renv* to ensure reproducibility.
 
   Unless otherwise stated, scripts should be run in numerical order:
 
-   1.`scripts/01_taxonomic_harmonisation.R`  
+   1.`scripts01_taxonomic_harmonisation.R`  
   
-   2.`scripts/02_qaqc_grasses.R` 
+   2.`scripts02_qaqc_grasses.R` 
   
-   3.`scripts/03_qaqc_woody.R`  
+   3.`scripts03_qaqc_woody.R`  
   
-   4.`scripts/04_analysis.R` 
+   4.`scripts04_analysis.R` 
 
    
 ---  
