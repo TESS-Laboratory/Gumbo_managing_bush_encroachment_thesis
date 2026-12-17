@@ -32,10 +32,18 @@ Use of this code is licensed under Licence: GNU GPL v3
 | `Scripts/scripts03_qaqc_woody.R` | Quality assurance and quality control for woody plant survey data. |
 | `Scripts/scripts04_analysis.R` | Statistical analysis and figure generation for woody plants and grasses.|
 
+<<<<<<< HEAD
 ### Data
 
 Input data are split into *DATA/Raw/* (original field data, never edited) and *DATA/Processed/* (files created by the scripts or by data cleaning).
 
+=======
+
+### Data
+
+Input data are split into *DATA/Raw/* (original field data, never edited) and *DATA/Processed/* (files created by the scripts or by data cleaning).
+
+>>>>>>> 9503e81aa97353edce97a0903e77201a3bc73204
 | File | Description |
 |------|-------------|
 | *DATA/Raw/March2026/Grasses2426OG.csv* | Grass survey data (2024 and 2026), as entered, before cleaning and taxonomic harmonisation. |
